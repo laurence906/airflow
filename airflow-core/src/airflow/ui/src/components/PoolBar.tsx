@@ -41,12 +41,12 @@ export const PoolBar = ({
   const includeDeferredInBar = "include_deferred" in pool && pool.include_deferred;
   const barSlots = ["running", "queued", "open"];
 
-  if (isDashboard || includeDeferredInBar) {
+  if (includeDeferredInBar) {
     barSlots.push("deferred");
   }
   const infoSlots = ["scheduled"];
 
-  if (!isDashboard && !includeDeferredInBar) {
+  if (!includeDeferredInBar) {
     infoSlots.push("deferred");
   }
 
