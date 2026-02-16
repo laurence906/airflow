@@ -53,7 +53,9 @@ export const PoolSummary = () => {
 
   const pools = data?.pools;
   const totalSlots = pools?.reduce((sum, pool) => sum + pool.slots, 0) ?? 0;
-  const aggregatePool: Slots = {
+  const includeDeferredInAggregate = pools?.some(p => p.include_deferred) ?? false;
+  const aggregatePool: Slots & {include_deferred?: boolean} = {
+    include_deferred: false,
     deferred_slots: 0,
     open_slots: 0,
     queued_slots: 0,
